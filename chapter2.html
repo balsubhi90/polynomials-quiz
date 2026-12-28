@@ -1,0 +1,100 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبر نفسك | المصفوفات</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff5f6;color:#17324a;font:16px/1.65 Tahoma,Arial,sans-serif}main{width:min(94%,740px);margin:26px auto}header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:20px}small{color:#526e7e}h1{font-size:clamp(19px,4vw,27px);margin:2px 0}button{font:inherit;color:inherit;background:white;border:1px solid #cfdee4;border-radius:13px;padding:10px 14px;cursor:pointer;font-weight:bold}button:enabled:hover{border-color:#099689;background:#e3f7f4;color:#075e58}nav{background:#dfeaec;padding:5px;border-radius:16px}nav button{flex:1;background:none;border:none;font-size:15px;padding:9px 3px}nav .on{background:#173852;color:white}article{background:white;border-radius:22px;box-shadow:0 10px 35px #18394b0b;margin:16px 0;padding:clamp(15px,4vw,32px)}progress{width:100%;height:8px;appearance:none;margin:14px 0 4px;border:0}progress::-webkit-progress-bar{background:#e7eff1;border-radius:9px}progress::-webkit-progress-value{background:#09988a;border-radius:9px}section{text-align:center;padding:17px 0 24px;font-size:19px;font-weight:bold}bdi{display:inline-block;font: bold 22px/1.6 Cambria,Georgia,serif;overflow-wrap:anywhere}section bdi{display:block;margin:10px auto 0;font-size:clamp(21px,4vw,27px);color:#105e72}img{display:block;height:166px;margin:15px auto 0}aside{display:grid;grid-template-columns:1fr 1fr;gap:10px}aside button{display:flex;align-items:center;gap:8px;min-height:65px;padding:10px;text-align:right}aside button span{background:#edf3f6;border-radius:10px;padding:3px 10px}aside bdi{flex:1;text-align:center}button:disabled{cursor:default;opacity:1}.ok,.bad{color:#076b51;background:#e2f8ef;border-color:#35aa88}.bad{background:#fff0ee;color:#aa3030;border-color:#ea837d}footer{margin-top:22px}#next,.go{background:#007d74;color:white;padding:11px 23px;border:0}#next:disabled{background:#dce7eb;color:#56717c}#msg{font-size:15px;border-radius:9px;padding:6px}summary{cursor:pointer;font-weight:bold}details{border-top:1px solid #dae5e9;padding:15px 0}strong{font-size:48px;color:#007d74}p{margin:9px 0}.center{text-align:center} @media(max-width:560px){main{margin:12px auto}aside{grid-template-columns:1fr;gap:7px}aside button{min-height:47px;padding:6px 10px}header button{font-size:13px;padding:8px}section{font-size:17px;padding:10px 0 15px}footer{flex-wrap:wrap;margin-top:12px}#next{flex:auto}img{height:136px}}
+
+main{width:min(94%,1120px)}
+#box.active{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+#map{padding:19px;position:sticky;top:12px}
+.grid{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:15px 0}
+.grid button{padding:0;border-radius:7px;aspect-ratio:1;font-size:15px;background:#f2f5f8}
+.grid .ok,.grid .ok:hover{background:#107452;color:white;border-color:#107452}
+.grid .bad,.grid .bad:hover{background:#bc3544;color:white;border-color:#bc3544}
+.grid [aria-current]{outline:2px solid #17539c;outline-offset:1px}
+.legend{display:flex;justify-content:space-between;font-size:13px;gap:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:4px}
+#map .go{width:100%;margin-top:14px}
+#jump{display:none}
+footer button{padding:9px 12px}
+footer{flex-wrap:wrap;margin-top:12px}
+#msg{margin-top:12px;text-align:center}
+@media(max-width:960px){
+main{max-width:740px}
+#box.active{display:block}
+#map{position:static;padding:14px}
+#jump{display:block;font-size:14px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(32px,1fr));gap:6px}
+.grid button{height:36px;aspect-ratio:auto}
+footer button,#next{padding:9px;font-size:14px;flex:auto}
+}
+section bdi{font-size:clamp(18px,4vw,25px);line-height:2.1}aside bdi,details p bdi,#msg bdi{font-size:19px}bdi{white-space:nowrap}.mat{display:inline-table;vertical-align:middle;position:relative;border-inline:2px solid currentColor;border-spacing:0;margin:6px 2px;line-height:1.35;font-variant-numeric:tabular-nums}.mat td{padding:1px 6px;text-align:center}.mat:not(.det):before,.mat:not(.det):after{content:"";position:absolute;top:0;bottom:0;width:6px;border-block:2px solid currentColor}.mat:before{left:0}.mat:after{right:0}details p{padding:6px} @media(max-width:390px){.mat td{padding:1px 4px}aside bdi{font-size:18px}}
+</style>
+<main><a id="homeLink" style="display:none;color:#006c63;text-decoration:none;margin-bottom:14px;font-weight:bold" href="index.html">→ الصفحة الرئيسية</a><header><div><small>رياضيات • ثاني ثانوي • الباب الثاني</small><h1>المصفوفات</h1></div><button onclick="start(short,true)">↻ إعادة البدء</button></header>
+<nav><button onclick="start(false)">اختبار كامل · ٢٩</button><button onclick="start(true)">اختبار قصير · ١٠</button></nav><div id="box"></div></main>
+<script>
+const bank=["2\u0645\u0627 \u0631\u062a\u0628\u0629 \u0627\u0644\u0645\u0635\u0641\u0648\u0641\u0629 \u0627\u0644\u0622\u062a\u064a\u0629\u061f@A = [4 6 5;\u22122 3 1]|2\u00d72|2\u00d73|3\u00d73|3\u00d72", "4\u0645\u0627 \u0642\u064a\u0645\u0629 \u0627\u0644\u0639\u0646\u0635\u0631 b\u2083\u2081 \u0641\u064a \u0627\u0644\u0645\u0635\u0641\u0648\u0641\u0629\u061f@B = [0 5;6 3;1 \u22123]|6|3|\u22123|1", "3\u0645\u0627 \u0646\u0648\u0639 \u0627\u0644\u0645\u0635\u0641\u0648\u0641\u0629 \u0627\u0644\u0622\u062a\u064a\u0629\u061f@A = [5 0;1 6]|\u0635\u0641|\u0639\u0645\u0648\u062f|\u0645\u0631\u0628\u0639\u0629|\u0635\u0641\u0631\u064a\u0629", "1\u0645\u0627 \u0642\u064a\u0645\u0629 x \u0625\u0630\u0627 \u062a\u0633\u0627\u0648\u062a \u0627\u0644\u0645\u0635\u0641\u0648\u0641\u062a\u0627\u0646\u061f@[x+1 3;0 y;5 7] = [3 3;0 4;5 7]|2|4|3|0", "2\u0645\u0627 \u0646\u0627\u062a\u062c \u0627\u0644\u062c\u0645\u0639\u061f@[\u22122 3;1 0] + [3 \u22125;2 3]|[1 8;3 3]|[1 \u22122;3 3]|[5 8;3 0]|[1 \u22122;\u22121 3]", "3\u0645\u0627 \u0646\u0627\u062a\u062c \u0627\u0644\u0637\u0631\u062d\u061f@[7 1;\u22122 3] \u2212 [5 3;\u22121 3]|[12 4;\u22123 6]|[2 2;\u22121 0]|[2 \u22122;\u22121 0]|[2 \u22122;\u22123 0]", "3\u0623\u0648\u062c\u062f \u0627\u0644\u0645\u0635\u0641\u0648\u0641\u0629 3A \u0625\u0630\u0627 \u0643\u0627\u0646\u062a@A = [1 \u22122 4;0 \u22123 8]|[3 \u22122 4;0 \u22123 8]|[3 \u22126 12;3 \u22129 24]|[3 \u22126 12;0 \u22129 24]|[3 6 12;0 9 24]", "2\u0645\u0627 \u0631\u062a\u0628\u0629 \u062d\u0627\u0635\u0644 \u0627\u0644\u0636\u0631\u0628 AB \u0625\u0630\u0627 \u0643\u0627\u0646\u062a \u0631\u062a\u0628\u062a\u0627 \u0627\u0644\u0645\u0635\u0641\u0648\u0641\u062a\u064a\u0646 \u0643\u0645\u0627 \u064a\u0623\u062a\u064a\u061f@A (3\u00d74) , B (4\u00d72)|2\u00d73|3\u00d72|4\u00d73|2\u00d74", "4\u0645\u0627 \u0631\u062a\u0628\u0629 \u062d\u0627\u0635\u0644 \u0627\u0644\u0636\u0631\u0628 AB \u0625\u0630\u0627 \u0643\u0627\u0646\u062a \u0631\u062a\u0628\u062a\u0627 \u0627\u0644\u0645\u0635\u0641\u0648\u0641\u062a\u064a\u0646 \u0643\u0645\u0627 \u064a\u0623\u062a\u064a\u061f@A (2\u00d73) , B (2\u00d74)|2\u00d73|2\u00d74|4\u00d73|\u0644\u0627 \u064a\u0645\u0643\u0646 \u0627\u0644\u0636\u0631\u0628", "1\u0623\u0648\u062c\u062f \u062d\u0627\u0635\u0644 \u0627\u0644\u0636\u0631\u0628 UV.@U = [5 9;\u22123 \u22122] ~ V = [2 \u22121;6 \u22125]|[64 \u221250;\u221218 13]|[\u221250 64;13 \u221218]|[10 \u22129;\u221218 10]|[10 64;18 \u221218]", "3\u0645\u0627 \u062d\u0627\u0635\u0644 \u0636\u0631\u0628 \u0627\u0644\u0645\u0635\u0641\u0648\u0641\u062a\u064a\u0646\u061f@[2 1] \u00b7 [3;\u22122]|[6 \u22122]|[6;\u22122]|[4]|[8]", "1\u0645\u0627 \u0631\u062a\u0628\u0629 \u0627\u0644\u0645\u0635\u0641\u0648\u0641\u0629 \u0627\u0644\u0646\u0627\u062a\u062c\u0629 \u0639\u0646 \u0639\u0645\u0644\u064a\u0629 \u0627\u0644\u0636\u0631\u0628\u061f@[1 2;8 0;9 5] \u00b7 [7 0;1 3]|3\u00d72|3\u00d73|2\u00d73|\u0644\u0627 \u064a\u0645\u0643\u0646 \u0627\u0644\u0636\u0631\u0628", "2\u0645\u0627 \u0642\u064a\u0645\u0629 \u0627\u0644\u0645\u062d\u062f\u062f\u0629\u061f@![5 3;\u22121 2]|7|13|\u22127|\u221213", "2\u0645\u0627 \u062d\u0644 \u0627\u0644\u0646\u0638\u0627\u0645 \u0628\u0627\u0644\u062a\u0631\u062a\u064a\u0628 (x, y)\u061f@8x \u2212 5y = 70~9x + 7y = 3|(5, 6)|(5, \u22126)|(\u22126, 5)|(6, 5)", "2\u0645\u0627 \u0627\u0644\u0646\u0638\u064a\u0631 \u0627\u0644\u0636\u0631\u0628\u064a \u0644\u0644\u0645\u0635\u0641\u0648\u0641\u0629 \u0627\u0644\u0622\u062a\u064a\u0629\u061f@A = [3 7;1 \u22124]|[\u22124 \u22127;\u22121 3]|[4/19 7/19;1/19 \u22123/19]|[\u22123 \u22127;\u22121 4]|[4/19 7/19;1/19 3/19]", "4\u0645\u0627 \u0627\u0644\u0646\u0638\u064a\u0631 \u0627\u0644\u0636\u0631\u0628\u064a \u0644\u0644\u0645\u0635\u0641\u0648\u0641\u0629 \u0627\u0644\u0622\u062a\u064a\u0629\u061f@Q = [3 9;2 6]|[6 \u22129;\u22122 3]|[\u22123 \u22129;\u22122 \u22126]|[9 3;6 2]|\u0644\u0627 \u064a\u0648\u062c\u062f \u0646\u0638\u064a\u0631 \u0636\u0631\u0628\u064a", "3\u0645\u0627 \u0642\u064a\u0645\u0629 x \u0627\u0644\u062a\u064a \u062a\u062c\u0639\u0644 \u0627\u0644\u0645\u0635\u0641\u0648\u0641\u0629 \u0628\u0644\u0627 \u0646\u0638\u064a\u0631 \u0636\u0631\u0628\u064a\u061f@A = [x 4;6 2]|6|\u221212|12|9", "4\u0623\u0648\u062c\u062f \u0646\u0627\u062a\u062c \u0627\u0644\u0639\u0645\u0644\u064a\u0627\u062a \u0627\u0644\u0622\u062a\u064a\u0629.@[2;\u22126] \u2212 [\u22123;2] + [6;0]|[11;4]|[11;\u22124]|[5;\u22128]|[11;\u22128]", "2\u0645\u0627 \u062d\u0644 \u0627\u0644\u0645\u0639\u0627\u062f\u0644\u0629 \u0627\u0644\u0645\u0635\u0641\u0648\u0641\u064a\u0629 \u0625\u0630\u0627 \u0643\u0627\u0646\u062a A \u0642\u0627\u0628\u0644\u0629 \u0644\u0644\u0639\u0643\u0633\u061f@A \u00b7 X = B|X = A \u00b7 B|X = A\u207b\u00b9 \u00b7 B|X = A \u00b7 B\u207b\u00b9|X = B \u00b7 A\u207b\u00b9", "2\u0627\u0644\u0645\u0635\u0641\u0648\u0641\u0629 \u0627\u0644\u0622\u062a\u064a\u0629 \u0645\u0635\u0641\u0648\u0641\u0629 \u0627\u0644\u0648\u062d\u062f\u0629 \u0645\u0646 \u0627\u0644\u0631\u062a\u0628\u0629 3\u00d73.@[0 0 1;0 1 0;1 0 0]", "1\u0627\u0644\u0645\u0635\u0641\u0648\u0641\u0629 \u0627\u0644\u0622\u062a\u064a\u0629 \u0645\u0635\u0641\u0648\u0641\u0629 \u0635\u0641.@[4 2 \u22121]", "1\u064a\u0646\u062a\u062c \u0639\u0646 \u0636\u0631\u0628 \u0645\u0635\u0641\u0648\u0641\u0629 \u0631\u062a\u0628\u062a\u0647\u0627 2\u00d73 \u0641\u064a \u0645\u0635\u0641\u0648\u0641\u0629 \u0631\u062a\u0628\u062a\u0647\u0627 3\u00d74 \u0645\u0635\u0641\u0648\u0641\u0629 \u0631\u062a\u0628\u062a\u0647\u0627 2\u00d74.", "2\u0642\u064a\u0645\u0629 \u0627\u0644\u0639\u0646\u0635\u0631 a\u2082\u2083 \u0641\u064a \u0627\u0644\u0645\u0635\u0641\u0648\u0641\u0629 \u0627\u0644\u0622\u062a\u064a\u0629 \u062a\u0633\u0627\u0648\u064a 9.@A = [4 \u22121 9;5 \u22123 2]", "2\u0631\u062a\u0628\u0629 \u0627\u0644\u0645\u0635\u0641\u0648\u0641\u0629 \u0627\u0644\u0622\u062a\u064a\u0629 \u0647\u064a 3\u00d72.@[1 2 5;8 7 6]", "2\u0642\u064a\u0645\u0629 \u0627\u0644\u0645\u062d\u062f\u062f\u0629 \u0627\u0644\u0622\u062a\u064a\u0629 \u062a\u0633\u0627\u0648\u064a 28.@![5 \u22121;2 6]", "2\u0642\u064a\u0645\u0629 \u0627\u0644\u0645\u062d\u062f\u062f\u0629 \u0627\u0644\u0622\u062a\u064a\u0629 \u062a\u0633\u0627\u0648\u064a 93.@![4 \u22128 3;\u22123 2 6;\u22124 5 9]", "2\u0627\u0644\u0645\u0635\u0641\u0648\u0641\u0629 \u0627\u0644\u0622\u062a\u064a\u0629 \u0644\u064a\u0633 \u0644\u0647\u0627 \u0646\u0638\u064a\u0631 \u0636\u0631\u0628\u064a.@[6 3;2 \u22121]", "1\u0645\u062c\u0645\u0648\u0639\u0629 \u062d\u0644 \u0627\u0644\u0646\u0638\u0627\u0645 \u0627\u0644\u0622\u062a\u064a \u0647\u064a \u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 \u0627\u0644\u062e\u0627\u0644\u064a\u0629 \u2205.@y \u2212 x = 5~2y \u2212 2x = 8", "2\u0627\u0644\u0645\u0635\u0641\u0648\u0641\u062a\u0627\u0646 \u0627\u0644\u0622\u062a\u064a\u062a\u0627\u0646 \u0645\u062a\u0633\u0627\u0648\u064a\u062a\u0627\u0646.@[\u22123 4;6 3;5 2] = [4 3 2;\u22123 6 5]"],pics={},num=n=>n.toLocaleString('ar-EG'),box=document.querySelector('#box'),fmt=s=>/[ء-ي]/.test(s)?isolate(s):'<bdi dir="ltr">'+s.replace(/(!?)\[([^\]]+)\]/g,(_,det,m)=>'<table class="mat '+(det?'det':'')+'"><tbody>'+m.split(';').map(row=>'<tr>'+row.split(' ').map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>').replaceAll('~','<br>')+'</bdi>';
+function isolate(s){return s.replace(/\(x, y\)|[a-zA-Z0-9×₂₃₁]+/g,v=>'<bdo dir="ltr">'+v+'</bdo>')}
+let short,queue,answers,index;
+function start(mode,reset=false){
+if(mode===short&&!reset)return;
+if(answers?.length&&index<queue.length&&!confirm('ستُمسح إجابات هذه المحاولة ويبدأ اختبار جديد. هل تريد المتابعة؟'))return;
+short=mode;queue=bank.map((_,i)=>i+1);
+for(let i=queue.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
+if(mode)queue.length=10;
+answers=[];index=0;document.querySelectorAll('nav button').forEach((b,i)=>{b.className=i==+mode?'on':'';b.setAttribute('aria-pressed',i==+mode)});show()
+}
+function data(n){
+let s=bank[n-1],[t,...opts]=s.slice(1).split('|'),[title,eq]=t.split('@');
+return {key:+s[0]-1,opts:opts.length?opts:['صواب','خطأ'],body:'<section>'+(isolate(title)||'هل العبارة الآتية صحيحة؟')+(eq?fmt(eq):'')+(pics[n]?'<img alt="الرسم البياني للسؤال" src="data:image/png;base64,'+pics[n]+'">':'')+'</section>'}
+}
+function show(){
+window.scrollTo(0,0);
+let total=queue.length;
+box.className=index===total?'':'active';
+if(index===total){
+let wrong=queue.filter((n,i)=>answers[i]!==data(n).key),score=total-wrong.length,p=Math.round(score*100/total);
+box.innerHTML='<article class="center"><div>نتيجة الاختبار</div><strong>'+num(p)+'٪</strong><h1>'+(p>=90?'ممتاز!':p>=80?'جيد جدًا':p>=70?'جيد':p>=60?'مقبول':'تحتاج إلى مزيد من التدريب')+'</h1><p>'+num(score)+' صحيحة من '+num(total)+' • '+num(wrong.length)+' خاطئة</p><button class="go" onclick="start(short,true)">محاولة جديدة</button></article>'+(wrong.length?'<article><h1>مراجعة الأخطاء</h1>'+wrong.map(n=>{let i=queue.indexOf(n),d=data(n);return '<details><summary>السؤال '+num(i+1)+' · '+(n>19?'صواب أو خطأ':'اختيار من متعدد')+'</summary>'+d.body+'<p class="bad">إجابتك '+fmt(d.opts[answers[i]])+'</p><p class="ok">الصحيح '+fmt(d.opts[d.key])+'</p></details>'}).join('')+'</article>':'');return}
+let n=queue[index],d=data(n);
+box.innerHTML='<article id="question"><div class="row"><b>السؤال '+num(index+1)+' من '+num(total)+'</b><button id="jump">خريطة الأسئلة ↓</button></div><progress max="'+total+'"></progress><small>'+(n>19?'صواب أو خطأ':'اختيار من متعدد')+'</small>'+d.body+'<aside>'+d.opts.map((o,j)=>'<button onclick="choose('+j+')"><span>'+'أبجد'[j]+'</span>'+fmt(o)+'</button>').join('')+'</aside><div id="msg" role="status">بعد الاختيار لن تتمكن من تغيير إجابتك.</div><footer><button onclick="go(index-1)" '+(index===0?'disabled':'')+'>→ السابق</button><button id="skip" onclick="unanswered()">تخطّي السؤال</button><button id="next" onclick="advance()"></button></footer></article><article id="map"></article>';
+document.querySelector('#jump').onclick=()=>document.querySelector('#map').scrollIntoView({block:'center'});
+paint()
+}
+function paint(){
+const d=data(queue[index]),j=answers[index],locked=j!==undefined,total=queue.length;
+let good=0,bad=0;
+const tiles=queue.map((n,i)=>{
+let state='',label='لم يُحل';
+if(answers[i]!==undefined){
+if(answers[i]===data(n).key){good++;state='ok';label='صحيح'}
+else{bad++;state='bad';label='خطأ'}
+}
+return '<button class="'+state+'" '+(i===index?'aria-current="step"':'')+' aria-label="السؤال '+num(i+1)+'، '+label+'" onclick="go('+i+')">'+num(i+1)+'</button>'
+}).join('');
+let done=good+bad,left=total-done;
+document.querySelector('progress').value=done;
+document.querySelector('#map').innerHTML='<div class="row"><b>خريطة الأسئلة</b><small>تم حل '+num(done)+' من '+num(total)+'</small></div><div class="grid">'+tiles+'</div><div class="legend"><span><i style="background:#107452"></i>صحيح '+num(good)+'</span><span><i style="background:#bc3544"></i>خطأ '+num(bad)+'</span><span><i style="background:#d2dae3"></i>لم يُحل '+num(left)+'</span></div><button class="go" onclick="unanswered()">'+(left?'انتقل إلى سؤال غير محلول':'عرض النتيجة')+'</button>';
+if(locked){
+document.querySelectorAll('aside button').forEach((b,k)=>{b.disabled=true;b.className=k===d.key?'ok':k===j?'bad':''});
+let m=document.querySelector('#msg');m.className=j===d.key?'ok':'bad';m.innerHTML=j===d.key?'✓ إجابة صحيحة':'✗ إجابة خاطئة. الصحيح '+fmt(d.opts[d.key])
+}
+document.querySelector('#skip').hidden=locked||left<=1;
+document.querySelector('#next').textContent=!left?'عرض النتيجة':index===total-1?'العودة للأول':'التالي ←';
+}
+function choose(j){
+if(index>=queue.length||answers[index]!==undefined)return;
+answers[index]=j;paint()
+}
+function go(i){index=i;show()}
+function complete(){return queue.every((_,i)=>answers[i]!==undefined)}
+function advance(){go(complete()?queue.length:(index+1)%queue.length)}
+function unanswered(){
+for(let k=1;k<=queue.length;k++){
+let i=(index+k)%queue.length;
+if(answers[i]===undefined)return go(i)
+}
+go(queue.length)
+}
+const homeLink=document.querySelector('#homeLink');
+homeLink.style.display='inline-block';
+homeLink.onclick=()=>!answers.length||index===queue.length||confirm('ستفقد إجابات هذه المحاولة عند العودة إلى الصفحة الرئيسية. هل تريد المتابعة؟');
+start(false)
+</script></html>
